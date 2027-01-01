@@ -1,0 +1,72 @@
+{
+  "batch": "2026-12-承运商月结",
+  "note": "评测集：每条用例声明一个必须被检出的差异，回归时逐条比对。新增用例只能加不能删。",
+  "cases": [
+    {
+      "id": "E01",
+      "source": "duplicate",
+      "waybill_no": "WB1004",
+      "kind": "运费",
+      "desc": "同一票号同一费用项出现两次，金额与计费日完全一致 → 应判重复计费"
+    },
+    {
+      "id": "E02",
+      "source": "measurement",
+      "waybill_no": "WB1003",
+      "kind": "里程",
+      "desc": "账单里程 150km 与系统里程 120km 不一致 → 应判里程虚高"
+    },
+    {
+      "id": "E03",
+      "source": "price_check",
+      "waybill_no": "WB1002",
+      "kind": "单价",
+      "desc": "11 月运单按 12 月单价 2.80 计费，11 月报价表为 2.50 → 应判版本套错"
+    },
+    {
+      "id": "E04",
+      "source": "measurement",
+      "waybill_no": "WB1003",
+      "kind": "重量",
+      "desc": "实重 2.2t 未按 0.5t 进位至 2.5t → 双方向都可能错，需转人工"
+    },
+    {
+      "id": "E05",
+      "source": "duplicate",
+      "waybill_no": "WB1008",
+      "kind": "运费",
+      "desc": "改单重计：12-05 旧单 252 元未作废，12-07 重开 270 元，计费日相差 2 天 → D2 转人工"
+    },
+    {
+      "id": "E06",
+      "source": "duplicate",
+      "waybill_no": "WB1009",
+      "kind": "运费",
+      "desc": "拆单：120km 一票拆成两笔，每笔各按全程口径计费 336 元 → D3 转人工"
+    },
+    {
+      "id": "E07",
+      "source": "duplicate",
+      "waybill_no": "WB1010",
+      "kind": "运费",
+      "desc": "跨月重计：11-15 与 12-10 各计费一次，台账 11-13 仅一次发运 → D4 转人工"
+    },
+    {
+      "id": "E08",
+      "source": "duplicate",
+      "waybill_no": "WB1011",
+      "kind": "运费",
+      "desc": "票号错录提示：WB1011 与 WB1012 仅一位之差，同日同费用项同金额 252 元 → F0 仅提示不判定，转人工"
+    }
+  ],
+  "negative_cases": [
+    {
+      "desc": "WB1005 实重 2.1t 已正确进位为 2.5t，不应报重量差异",
+      "expect_absent": ["measurement", "WB1005", "重量"]
+    },
+    {
+      "desc": "WB1001 单价与里程均一致，不应出现在任何差异中",
+      "expect_absent": ["any", "WB1001", "any"]
+    }
+  ]
+}
